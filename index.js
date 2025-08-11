@@ -39,9 +39,10 @@ app.post('/Api/receive-location', async (req, res) => {
 
     res.send("Inserted to SQL");
   } catch (err) {
-    console.error(err);
-    res.status(500).send("SQL Error");
+    console.error("SQL insert error:", err);
+    res.status(500).send(`SQL Error: ${err.message}`);
   }
 });
 
-app.listen(7755, () => console.log('API running on port 7755'));
+const PORT = process.env.PORT || 7755;  // fallback for local dev
+app.listen(PORT, '0.0.0.0', () => console.log(`API running on port ${PORT}`));
